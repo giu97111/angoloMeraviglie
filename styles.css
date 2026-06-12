@@ -32,6 +32,7 @@
   /* Spacing */
   --section-padding: clamp(4rem, 10vw, 8rem);
   --container-max: 1200px;
+  --tabbar-height: 96px;
   
   /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -46,6 +47,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--tabbar-height) + 12px);
 }
 
 body {
@@ -54,7 +56,6 @@ body {
   color: var(--charcoal);
   background: var(--white);
   line-height: 1.6;
-  overflow-x: hidden;
 }
 
 /* ========== Pre-lancio ========== */
@@ -202,12 +203,12 @@ body {
 
 /* ========== Tab Bar ========== */
 .tabbar {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  min-height: 96px;
+  min-height: var(--tabbar-height);
   background: rgba(254, 254, 254, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -221,20 +222,19 @@ body {
 .tabbar-inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1rem;
   display: flex;
   gap: 0.25rem;
   justify-content: center;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
   flex: 1;
+  flex-wrap: wrap;
 }
 
 .tabbar-logo {
   display: flex;
   align-items: center;
   padding: 0.35rem 1rem;
+  margin-left: 2.5rem;
   text-decoration: none;
   flex-shrink: 0;
 }
@@ -282,35 +282,58 @@ body {
 }
 
 @media (max-width: 900px) {
+  .tabbar {
+    justify-content: center;
+    position: sticky;
+  }
+
+  .tabbar-logo {
+    margin-left: 0;
+  }
+
   .tabbar-logo img {
     height: 76px;
     min-width: 76px;
   }
+
   .tabbar-toggle {
     display: flex;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-right: 0;
   }
+
   .tabbar-inner {
-    position: fixed;
-    top: 96px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--white);
     flex-direction: column;
+    flex-wrap: nowrap;
     padding: 1rem;
     max-height: 0;
     overflow: hidden;
     opacity: 0;
+    pointer-events: none;
     transition: max-height 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
   }
   .tabbar-inner.open {
     max-height: 400px;
     opacity: 1;
+    pointer-events: auto;
   }
   .tab {
     width: 100%;
     justify-content: center;
     padding: 1rem;
+  }
+  .tab.active::after {
+    left: 25%;
+    right: 25%;
   }
 }
 
@@ -320,7 +343,7 @@ body {
 
 .tab {
   flex-shrink: 0;
-  padding: 1rem 1.5rem;
+  padding: 1rem 1.25rem;
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 500;
@@ -332,7 +355,10 @@ body {
   transition: color var(--duration) var(--ease-out);
   white-space: nowrap;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .tab:hover {
@@ -357,12 +383,8 @@ body {
 
 /* ========== Sections ========== */
 .section {
-  scroll-margin-top: 100px;
+  scroll-margin-top: calc(var(--tabbar-height) + 12px);
   padding: var(--section-padding) 2rem;
-}
-
-.section:first-of-type {
-  padding-top: calc(100px + var(--section-padding));
 }
 
 .section-inner {
@@ -394,14 +416,13 @@ body {
 
 /* ========== Hero ========== */
 #hero {
-  min-height: 100vh;
+  min-height: calc(100dvh - var(--tabbar-height));
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   position: relative;
-  padding-top: 100px;
 }
 
 .hero-bg {
@@ -413,7 +434,7 @@ body {
 .hero-pattern {
   position: absolute;
   inset: 0;
-  background-image: 
+  background-image:
     radial-gradient(circle at 20% 80%, rgba(140, 31, 92, 0.08) 0%, transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(178, 224, 230, 0.15) 0%, transparent 50%),
     repeating-linear-gradient(
@@ -428,8 +449,8 @@ body {
 .hero-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, 
-    var(--white) 0%, 
+  background: linear-gradient(180deg,
+    var(--white) 0%,
     rgba(255, 255, 255, 0.98) 50%,
     var(--white) 100%
   );
@@ -541,6 +562,12 @@ body {
   .about-grid {
     grid-template-columns: 1fr;
   }
+
+  .about-text,
+  .about-text .lead,
+  .about-text p {
+    text-align: center;
+  }
 }
 
 .about-text .lead {
@@ -564,12 +591,21 @@ body {
   box-shadow: 0 25px 60px rgba(45, 42, 38, 0.12);
 }
 
+.about-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, transparent 55%, rgba(140, 31, 92, 0.12));
+  pointer-events: none;
+}
+
 .about-image img {
   width: 100%;
   height: auto;
   display: block;
   aspect-ratio: 4/3;
   object-fit: cover;
+  object-position: center 55%;
 }
 
 /* ========== Artigianato (orizzontale) ========== */
@@ -623,6 +659,7 @@ body {
   transition: border-color var(--duration) var(--ease-out), box-shadow var(--duration) var(--ease-out);
   box-shadow: 0 4px 20px rgba(45, 42, 38, 0.06);
   overflow: hidden;
+  text-align: center;
 }
 
 .artigianato-card:hover {
@@ -634,23 +671,35 @@ body {
   flex: 0 0 min(360px, 92vw);
 }
 
-.artigianato-card-img {
-  width: 100%;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 12px 12px 0 0;
-  margin: -1.75rem -1.5rem 1rem -1.5rem;
-  display: block;
+.artigianato-card-icon {
+  margin: -1.75rem -1.5rem 1.25rem;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--magenta);
+  background: linear-gradient(145deg, rgba(247, 199, 218, 0.35) 0%, rgba(178, 224, 230, 0.28) 100%);
+  border-bottom: 1px solid var(--border-brand);
+  transition: background var(--duration) var(--ease-out);
 }
 
-.artigianato-card .artigianato-num {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--accent-muted);
-  display: block;
-  margin-bottom: 0.75rem;
-  letter-spacing: 0.02em;
+.artigianato-card:hover .artigianato-card-icon {
+  background: linear-gradient(145deg, rgba(247, 199, 218, 0.5) 0%, rgba(178, 224, 230, 0.4) 100%);
+}
+
+.artigianato-card-icon svg {
+  width: 56px;
+  height: 56px;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.artigianato-card:hover .artigianato-card-icon svg {
+  transform: scale(1.08);
+}
+
+.artigianato-card--wide .artigianato-card-icon svg {
+  width: 60px;
+  height: 60px;
 }
 
 .artigianato-card h3 {
@@ -661,6 +710,7 @@ body {
   margin-bottom: 0.5rem;
   letter-spacing: -0.01em;
   line-height: 1.3;
+  text-align: center;
 }
 
 .artigianato-card p {
@@ -668,6 +718,18 @@ body {
   color: var(--gray);
   line-height: 1.6;
   margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  .artigianato-horizontal {
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+  }
+
+  .artigianato-card {
+    scroll-snap-align: center;
+  }
 }
 
 @media (min-width: 900px) {
@@ -689,100 +751,123 @@ body {
 }
 
 /* ========== Eventi ========== */
-.eventi-grid {
+.eventi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.evento-row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 600px) {
-  .eventi-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.evento-card {
-  background: linear-gradient(135deg, rgba(140, 31, 92, 0.06), rgba(178, 224, 230, 0.12));
-  padding: 2.5rem;
-  border-radius: 16px;
-  border: 1px solid rgba(178, 224, 230, 0.4);
-  transition: all var(--duration) var(--ease-out);
-  overflow: hidden;
-}
-
-.evento-card:hover {
-  background: linear-gradient(135deg, rgba(247, 199, 218, 0.15), rgba(178, 224, 230, 0.2));
-  border-color: var(--aqua);
-}
-
-.evento-card-img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 12px 12px 0 0;
-  margin: -2.5rem -2.5rem 1.5rem -2.5rem;
-  display: block;
-}
-
-.evento-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--charcoal);
-  margin-bottom: 0.5rem;
-}
-
-.evento-card p {
-  color: var(--gray);
-}
-
-/* ========== Retail ========== */
-.retail-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 1.25rem;
   align-items: center;
 }
 
-@media (max-width: 768px) {
-  .retail-content {
-    grid-template-columns: 1fr;
-  }
+.evento-row--reverse .evento-row-media {
+  order: 2;
 }
 
-.retail-visual {
+.evento-row--reverse .evento-row-content {
+  order: 1;
+}
+
+.evento-row-media {
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 25px 60px rgba(45, 42, 38, 0.12);
+  box-shadow: 0 20px 50px rgba(45, 42, 38, 0.12);
 }
 
-.retail-visual img {
+.evento-row-media img {
   width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 16/10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform var(--duration) var(--ease-out);
 }
 
-.retail-text p {
-  font-size: 1.1rem;
-  color: var(--gray);
-  line-height: 1.8;
+.evento-row--tall-sm .evento-row-media img {
+  aspect-ratio: 3 / 2;
+  object-position: center top;
 }
 
-/* ========== Contatti (cera, legno, tessuti) ========== */
-.contatti-section {
-  background: var(--white);
+.evento-row--focus-bottom .evento-row-media img {
+  object-position: center 72%;
 }
 
-.contatti-kicker {
-  font-size: 0.85rem;
-  font-weight: 500;
+.evento-row--tall .evento-row-media img {
+  aspect-ratio: 4 / 3;
+  object-position: center top;
+}
+
+.evento-row:hover .evento-row-media img {
+  transform: scale(1.03);
+}
+
+.evento-row-content {
+  padding: 0.25rem 0.5rem;
+}
+
+.evento-row-tag {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--aqua-dark);
-  margin-bottom: 0.75rem;
-  text-align: center;
+  margin-bottom: 0.65rem;
+}
+
+.evento-row-content h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.evento-row-accent-word {
+  background: linear-gradient(135deg, var(--magenta), var(--aqua-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.evento-row-content p {
+  color: var(--gray);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .eventi-list {
+    gap: 2rem;
+  }
+
+  .evento-row,
+  .evento-row--reverse {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .evento-row--reverse .evento-row-media,
+  .evento-row--reverse .evento-row-content {
+    order: unset;
+  }
+
+  .evento-row-content {
+    padding: 0;
+    text-align: center;
+  }
+}
+
+/* ========== Contatti ========== */
+.contatti-section {
+  background: var(--white);
 }
 
 .contatti-card {
@@ -820,8 +905,7 @@ body {
 
 @media (max-width: 640px) {
   .contatti-card-inner {
-    grid-template-columns: 1fr;
-    padding: 2rem 1.5rem;
+    padding: 1.75rem 1.25rem;
   }
 }
 
@@ -877,20 +961,22 @@ body {
   line-height: 1.6;
 }
 
+.contatti-detail-text a {
+  color: var(--magenta);
+  text-decoration: none;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.contatti-detail-text a:hover {
+  color: var(--charcoal);
+  text-decoration: underline;
+}
+
 .contatti-actions {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   min-width: 160px;
-}
-
-@media (max-width: 640px) {
-  .contatti-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    min-width: auto;
-    justify-content: flex-start;
-  }
 }
 
 .contatti-btn {
@@ -936,6 +1022,53 @@ body {
 
 .contatti-btn--ig:hover {
   box-shadow: 0 6px 20px rgba(131, 58, 180, 0.35);
+}
+
+@media (max-width: 768px) {
+  .contatti-section .section-intro {
+    margin-bottom: 2rem;
+  }
+
+  .contatti-card-inner {
+    grid-template-columns: 1fr;
+    padding: 1.75rem 1.25rem;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .contatti-details {
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .contatti-detail {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .contatti-icon {
+    margin: 0 auto;
+  }
+
+  .contatti-detail-text {
+    text-align: center;
+  }
+
+  .contatti-actions {
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+  }
+
+  .contatti-btn {
+    width: 100%;
+    flex: none;
+    min-width: 0;
+  }
 }
 
 /* ========== Footer ========== */
@@ -1013,6 +1146,18 @@ body {
   margin: 0;
   font-size: 0.8rem;
   opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .footer {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
 }
 
 /* ========== Scroll to Top ========== */

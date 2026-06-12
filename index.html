@@ -22,12 +22,11 @@
       <img src="assets/logo.jpg" alt="L'Angolo delle Meraviglie">
     </a>
     <div class="tabbar-inner">
-      <a href="#hero" class="tab active">Home</a>
-      <a href="#about" class="tab">Chi Siamo</a>
-      <a href="#artigianato" class="tab">Artigianato</a>
-      <a href="#eventi" class="tab">Eventi</a>
-      <a href="#retail" class="tab">Retail</a>
-      <a href="#contatti" class="tab">Contatti</a>
+      <button type="button" class="tab active" data-section="hero">Home</button>
+      <button type="button" class="tab" data-section="about">Chi Siamo</button>
+      <button type="button" class="tab" data-section="artigianato">Artigianato</button>
+      <button type="button" class="tab" data-section="eventi">Eventi</button>
+      <button type="button" class="tab" data-section="contatti">Contatti</button>
     </div>
     <button class="tabbar-toggle" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -67,7 +66,7 @@
             <p>È lo spazio dove le idee prendono forma, dove ogni prodotto parla di amore per il bello e per il lavoro fatto a mano.</p>
           </div>
           <div class="about-image">
-            <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?w=800&q=85" alt="Creazioni artigianali a mano">
+            <img src="assets/images/home.jpg" alt="Interno del negozio L'Angolo delle Meraviglie" loading="lazy">
           </div>
         </div>
       </div>
@@ -76,43 +75,104 @@
     <!-- Artigianato Section (orizzontale) -->
     <section id="artigianato" class="section artigianato-section">
       <div class="section-inner">
-        <p class="artigianato-kicker">Resina, cera, legno, tessuti</p>
-        <h2 class="section-title">Produzione Artigianale</h2>
-        <p class="section-intro">Oggetti realizzati a mano, pensati per durare e raccontare una storia.</p>
+        <h2 class="section-title">Artigianato</h2>
+        <p class="section-intro">Decorazioni artigianali, bomboniere personalizzate e creazioni fatte a mano.</p>
         <div class="artigianato-horizontal">
           <article class="artigianato-card">
-            <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=400&q=80" alt="Decorazioni per la casa" class="artigianato-card-img">
-            <span class="artigianato-num">01</span>
+            <div class="artigianato-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 28L32 10L56 28V52H8V28Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <path d="M24 52V38C24 34 28 32 32 32C36 32 40 34 40 38V52" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                <circle cx="46" cy="18" r="7" fill="var(--pink)" stroke="var(--magenta)" stroke-width="1.5"/>
+                <path d="M43 18H49M46 15V21" stroke="var(--magenta)" stroke-width="1.25" stroke-linecap="round"/>
+                <path d="M14 42C16 40 18 40 20 42" stroke="var(--aqua-dark)" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
             <h3>Decorazioni per la casa</h3>
             <p>Oggetti originali per rendere ogni abitazione unica</p>
           </article>
           <article class="artigianato-card">
-            <img src="https://images.unsplash.com/photo-1654619139072-682d58ba1b93?w=400&q=80" alt="Candele artigianali" class="artigianato-card-img">
-            <span class="artigianato-num">02</span>
+            <div class="artigianato-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="32" cy="54" rx="22" ry="4" fill="var(--pink)" opacity="0.45"/>
+                <path d="M14 54H50L48 49H16L14 54Z" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- candela sinistra -->
+                <path d="M18 49L19.5 28C19.5 25 21 23 23 23C25 23 26.5 25 26.5 28L28 49" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M21 34H25" stroke="var(--pink)" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+                <path d="M23 23C23 23 21 20 20.5 21.5C20 23 21.5 24 23 23C24.5 24 26 23 25.5 21.5C25 20 23 23 23 23Z" fill="#FFE4A8" stroke="#E8A830" stroke-width="1" stroke-linejoin="round"/>
+                <path d="M23 23V19" stroke="#E8A830" stroke-width="1.25" stroke-linecap="round"/>
+                <ellipse cx="23" cy="18.5" rx="1.8" ry="2.5" fill="#FFB84D"/>
+                <!-- candela centrale -->
+                <path d="M28 49L30 18C30 14 31.5 12 32 12C32.5 12 34 14 34 18L36 49" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <path d="M30 30H34M30 36H34M30 24H34" stroke="var(--pink)" stroke-width="1.25" stroke-linecap="round" opacity="0.7"/>
+                <path d="M32 12C32 12 29 8 28 10C27 12 29.5 14 32 12C34.5 14 37 12 36 10C35 8 32 12 32 12Z" fill="#FFE4A8" stroke="#E8A830" stroke-width="1.25" stroke-linejoin="round"/>
+                <path d="M32 12V6" stroke="#E8A830" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse cx="32" cy="7" rx="2.5" ry="3.5" fill="#FFB84D"/>
+                <circle cx="32" cy="11" r="7" fill="#FFD88A" opacity="0.22"/>
+                <!-- candela destra -->
+                <path d="M36 49L37.5 28C37.5 25 39 23 41 23C43 23 44.5 25 44.5 28L46 49" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M39 34H43" stroke="var(--pink)" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+                <path d="M41 23C41 23 39 20 38.5 21.5C38 23 39.5 24 41 23C42.5 24 44 23 43.5 21.5C43 20 41 23 41 23Z" fill="#FFE4A8" stroke="#E8A830" stroke-width="1" stroke-linejoin="round"/>
+                <path d="M41 23V19" stroke="#E8A830" stroke-width="1.25" stroke-linecap="round"/>
+                <ellipse cx="41" cy="18.5" rx="1.8" ry="2.5" fill="#FFB84D"/>
+              </svg>
+            </div>
             <h3>Candele artigianali</h3>
             <p>Creazioni in cera che profumano e illuminano</p>
           </article>
           <article class="artigianato-card">
-            <img src="https://images.unsplash.com/photo-1525845097200-f98709181e61?w=400&q=80" alt="Bomboniere personalizzate" class="artigianato-card-img">
-            <span class="artigianato-num">03</span>
+            <div class="artigianato-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="24" width="36" height="28" rx="3" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M32 24V14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                <path d="M32 14C32 14 26 10 26 16C26 20 29 22 32 24C35 22 38 20 38 16C38 10 32 14 32 14Z" fill="var(--pink)" stroke="var(--magenta)" stroke-width="1.25" stroke-linejoin="round"/>
+                <path d="M14 32H50" stroke="var(--magenta)" stroke-width="1.25" stroke-linecap="round" opacity="0.5"/>
+                <circle cx="48" cy="20" r="6" fill="var(--aqua)" stroke="var(--aqua-dark)" stroke-width="1.25"/>
+                <path d="M46 20L48 22L51 18" stroke="var(--magenta)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <h3>Bomboniere personalizzate</h3>
             <p>Per ogni occasione, un ricordo unico</p>
           </article>
           <article class="artigianato-card">
-            <img src="https://images.unsplash.com/photo-1515946738961-28a17c60164a?w=400&q=80" alt="Gadget creativi e regali" class="artigianato-card-img">
-            <span class="artigianato-num">04</span>
+            <div class="artigianato-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 12L34.5 22H44L36.5 28L39 38L32 32L25 38L27.5 28L20 22H29.5L32 12Z" fill="var(--pink)" stroke="var(--magenta)" stroke-width="1.25" stroke-linejoin="round"/>
+                <rect x="18" y="40" width="28" height="16" rx="4" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M24 40V36C24 33 27 30 32 30C37 30 40 33 40 36V40" stroke="currentColor" stroke-width="1.75"/>
+                <circle cx="48" cy="46" r="2" fill="var(--aqua-dark)"/>
+                <circle cx="16" cy="44" r="2" fill="var(--aqua-dark)"/>
+              </svg>
+            </div>
             <h3>Gadget creativi</h3>
             <p>Piccoli tesori che sorprendono</p>
           </article>
           <article class="artigianato-card artigianato-card--wide">
-            <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=500&q=80" alt="Set neonato e accessori infanzia" class="artigianato-card-img">
-            <span class="artigianato-num">05</span>
+            <div class="artigianato-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 18C20 14 24 10 32 10C40 10 44 14 44 18V22H20V18Z" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <rect x="16" y="22" width="32" height="28" rx="4" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M28 22V18M36 22V18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                <circle cx="32" cy="36" r="8" fill="var(--aqua)" stroke="var(--aqua-dark)" stroke-width="1.25"/>
+                <path d="M32 32V36L35 38" stroke="var(--magenta)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="24" cy="48" rx="5" ry="3" fill="var(--pink)" stroke="var(--magenta)" stroke-width="1.25"/>
+                <ellipse cx="40" cy="48" rx="5" ry="3" fill="var(--pink)" stroke="var(--magenta)" stroke-width="1.25"/>
+              </svg>
+            </div>
             <h3>Set neonato</h3>
             <p>Fiocchi nascita, borsine primo cambio, catenelle ciuccio, bavaglini, body, scarpine e accessori per l'infanzia, ricamati o dipinti a mano</p>
           </article>
           <article class="artigianato-card">
-            <img src="https://images.unsplash.com/photo-1617646160236-db27e21e4efe?w=400&q=80" alt="Lavori a uncinetto" class="artigianato-card-img">
-            <span class="artigianato-num">06</span>
+            <div class="artigianato-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="40" r="14" fill="var(--pink-light)" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M18 36C20 34 22 34 24 36C26 34 28 34 30 36" stroke="var(--magenta)" stroke-width="1.25" stroke-linecap="round"/>
+                <path d="M20 42C22 44 26 44 28 42" stroke="var(--aqua-dark)" stroke-width="1.25" stroke-linecap="round"/>
+                <path d="M38 14L44 48" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                <path d="M38 14C38 14 34 18 36 22L40 20" stroke="var(--magenta)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M44 48C44 48 48 46 50 48" stroke="var(--aqua-dark)" stroke-width="1.25" stroke-linecap="round"/>
+              </svg>
+            </div>
             <h3>Lavori a uncinetto</h3>
             <p>Decorazioni per la casa e accessori personalizzati</p>
           </article>
@@ -125,42 +185,47 @@
       <div class="section-inner">
         <h2 class="section-title">Servizi per Eventi</h2>
         <p class="section-intro">Allestimenti e decorazioni con palloncini e creazioni scenografiche per ogni occasione.</p>
-        <div class="eventi-grid">
-          <div class="evento-card">
-            <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600&q=80" alt="Allestimenti personalizzati per eventi" class="evento-card-img">
-            <h3>Allestimenti personalizzati</h3>
-            <p>Spazi trasformati per il tuo evento speciale</p>
-          </div>
-          <div class="evento-card">
-            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Decorazioni a tema per feste" class="evento-card-img">
-            <h3>Decorazioni a tema</h3>
-            <p>Ogni festa con la sua atmosfera unica</p>
-          </div>
-          <div class="evento-card">
-            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Balloon Art e palloncini" class="evento-card-img">
-            <h3>Balloon Art</h3>
-            <p>Creazioni scenografiche con palloncini</p>
-          </div>
-          <div class="evento-card">
-            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80" alt="Sweet table e allestimenti dolci" class="evento-card-img">
-            <h3>Sweet table</h3>
-            <p>Allestimenti dolci che incantano</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Retail Section -->
-    <section id="retail" class="section">
-      <div class="section-inner">
-        <h2 class="section-title">Retail</h2>
-        <div class="retail-content">
-          <div class="retail-visual">
-            <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=800&q=85" alt="Confetti, caramelle e cioccolatini">
-          </div>
-          <div class="retail-text">
-            <p>Il nostro spazio accogliente, con i suoi colori vivaci e la sua atmosfera moderna, è pronto ad accoglierti. Un angolo dove trovare dolcezze pregiate e creazioni artigianali.</p>
-          </div>
+        <div class="eventi-list">
+          <article class="evento-row evento-row--tall-sm evento-row--focus-bottom">
+            <div class="evento-row-media">
+              <img src="assets/images/decorazioni.png" alt="Allestimenti personalizzati per eventi" loading="lazy">
+            </div>
+            <div class="evento-row-content">
+              <span class="evento-row-tag">Su misura</span>
+              <h3>Allestimenti <span class="evento-row-accent-word">personalizzati</span></h3>
+              <p>Spazi trasformati con cura artigianale, per rendere ogni celebrazione davvero unica e indimenticabile.</p>
+            </div>
+          </article>
+          <article class="evento-row evento-row--reverse evento-row--tall">
+            <div class="evento-row-media">
+              <img src="assets/images/tema.png" alt="Decorazioni a tema per feste" loading="lazy">
+            </div>
+            <div class="evento-row-content">
+              <span class="evento-row-tag">Feste a tema</span>
+              <h3>Decorazioni <span class="evento-row-accent-word">a tema</span></h3>
+              <p>Dalle idee ai dettagli: atmosfere studiate su misura per raccontare la tua storia con stile.</p>
+            </div>
+          </article>
+          <article class="evento-row evento-row--tall-sm">
+            <div class="evento-row-media">
+              <img src="assets/images/ballon.png" alt="Balloon Art e palloncini" loading="lazy">
+            </div>
+            <div class="evento-row-content">
+              <span class="evento-row-tag">Scenografie</span>
+              <h3><span class="evento-row-accent-word">Balloon</span> Art</h3>
+              <p>Archi, composizioni e creazioni con palloncini che lasciano senza fiato grandi e piccini.</p>
+            </div>
+          </article>
+          <article class="evento-row evento-row--reverse evento-row--tall">
+            <div class="evento-row-media">
+              <img src="assets/images/table.png" alt="Sweet table e allestimenti dolci" loading="lazy">
+            </div>
+            <div class="evento-row-content">
+              <span class="evento-row-tag">Dolcezza</span>
+              <h3><span class="evento-row-accent-word">Sweet</span> table</h3>
+              <p>Tavoli golosi allestiti con gusto, colore e creatività: ogni dettaglio è pensato per incantare.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -168,7 +233,6 @@
     <!-- Contatti Section -->
     <section id="contatti" class="section contatti-section">
       <div class="section-inner">
-        <p class="contatti-kicker">Cera, legno, tessuti</p>
         <h2 class="section-title">Contatti</h2>
         <p class="section-intro">Vieni a trovarci nel nostro angolo incantato. Saremo felici di accoglierti e farti scoprire le nostre meraviglie.</p>
         <div class="contatti-card">
@@ -189,7 +253,7 @@
                 </span>
                 <div class="contatti-detail-text">
                   <strong>Orari</strong>
-                  <p>Lun–Sab: 9:30–19:30<br>Domenica: chiuso</p>
+                  <p>Mar–Sab: 9:00–13:00, 17:00–20:00<br>Lunedì e domenica: chiuso</p>
                 </div>
               </div>
               <div class="contatti-detail">
@@ -198,17 +262,17 @@
                 </span>
                 <div class="contatti-detail-text">
                   <strong>Email</strong>
-                  <p>info@angolomeraviglie.it</p>
+                  <p><a href="mailto:angolodellemeraviglie.filomena@gmail.com">angolodellemeraviglie.filomena@gmail.com</a></p>
                 </div>
               </div>
             </div>
             <div class="contatti-actions">
-              <a href="tel:+390000000000" class="contatti-btn contatti-btn--phone">
+              <a href="tel:+393480757930" class="contatti-btn contatti-btn--phone">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 Chiamaci
               </a>
-              <a href="https://wa.me/390000000000" class="contatti-btn contatti-btn--wa" target="_blank" rel="noopener">WhatsApp</a>
-              <a href="https://instagram.com" class="contatti-btn contatti-btn--ig" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://wa.me/393480757930" class="contatti-btn contatti-btn--wa" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="https://www.instagram.com/angolodellemeraviglie_filomena?igsh=MWNubHNoZm42d3M3dQ==" class="contatti-btn contatti-btn--ig" target="_blank" rel="noopener">Instagram</a>
             </div>
           </div>
         </div>
