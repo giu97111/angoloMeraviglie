@@ -28,6 +28,17 @@ Sito vetrina single-page con navigazione a tab.
 3. **Galleria**:
    - Sostituire i placeholder con foto reali dei prodotti (aggiungere `background-image: url(...)` alle classi `.gallery-1` ecc. oppure usare tag `<img>`)
 
+## Galleria / carosello
+
+- Foto originali: cartella **`carosello/`** (nella root del progetto)
+- Foto ottimizzate per il sito: **`assets/images/carosello/`**
+
+Dopo aver aggiunto o cambiato foto in `carosello/`:
+
+```bash
+.venv/bin/python scripts/build_carousel.py
+```
+
 ## Avvio locale
 
 ```bash

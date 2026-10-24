@@ -13,7 +13,7 @@ from PIL import Image
 import optimize_images
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC_DIR = ROOT.parent / "carosello"
+SRC_DIR = ROOT / "carosello"
 OUT_DIR = ROOT / "assets" / "images" / "carosello"
 MAX_W = 1200
 
