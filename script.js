@@ -117,4 +117,98 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  initCarousels();
 });
+
+function initCarousels() {
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const track = root.querySelector('.carousel-track');
+    const slides = root.querySelectorAll('.carousel-slide');
+    const prevBtn = root.querySelector('.carousel-btn--prev');
+    const nextBtn = root.querySelector('.carousel-btn--next');
+    const dotsHost = root.querySelector('.carousel-dots');
+    const currentEl = root.querySelector('.carousel-current');
+    const totalEl = root.querySelector('.carousel-total');
+
+    if (!track || slides.length === 0) return;
+
+    let index = 0;
+    const total = slides.length;
+    if (totalEl) totalEl.textContent = String(total);
+
+    slides.forEach((_, i) => {
+      if (!dotsHost) return;
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Foto ${i + 1} di ${total}`);
+      dot.setAttribute('aria-controls', slides[i].id || '');
+      dot.addEventListener('click', () => goTo(i));
+      dotsHost.appendChild(dot);
+    });
+
+    const dots = dotsHost ? dotsHost.querySelectorAll('.carousel-dot') : [];
+
+    function update() {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      if (currentEl) currentEl.textContent = String(index + 1);
+      dots.forEach((dot, i) => {
+        const active = i === index;
+        dot.setAttribute('aria-selected', String(active));
+        dot.tabIndex = active ? 0 : -1;
+        if (active) {
+          dot.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+        }
+      });
+      slides.forEach((slide, i) => {
+        slide.setAttribute('aria-hidden', String(i !== index));
+      });
+    }
+
+    function goTo(i) {
+      index = (i + total) % total;
+      update();
+    }
+
+    prevBtn?.addEventListener('click', () => goTo(index - 1));
+    nextBtn?.addEventListener('click', () => goTo(index + 1));
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(index - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(index + 1);
+      }
+    });
+
+    let touchStartX = 0;
+    let touchDelta = 0;
+    const viewport = root.querySelector('.carousel-viewport');
+    viewport?.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchDelta = 0;
+      },
+      { passive: true }
+    );
+    viewport?.addEventListener(
+      'touchmove',
+      (e) => {
+        touchDelta = e.changedTouches[0].clientX - touchStartX;
+      },
+      { passive: true }
+    );
+    viewport?.addEventListener('touchend', () => {
+      if (Math.abs(touchDelta) < 40) return;
+      if (touchDelta < 0) goTo(index + 1);
+      else goTo(index - 1);
+    });
+
+    update();
+  });
+}

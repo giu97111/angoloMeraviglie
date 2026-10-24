@@ -21,7 +21,7 @@ PHOTOS = [
     ("eventi-allestimenti.jpg", "decorazioni.png", (16, 9), 960),
     ("eventi-tema.jpg", "tema.png", (16, 9), 960),
     ("eventi-balloon.jpg", "ballon.png", (16, 9), 960),
-    ("eventi-sweet.jpg", "table.png", (16, 9), 960),
+    ("eventi-sweet-table-compleanno-18.jpg", "photo_2026-06-12_17-39-30.jpg", (4, 5), 1024),
     ("retail.jpg", None, (16, 10), 960),  # store.png
 ]
 
