@@ -523,36 +523,6 @@ body {
   box-shadow: 0 8px 30px rgba(140, 31, 92, 0.45);
 }
 
-.hero-carousel-wrap {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: min(720px, 100%);
-  margin: 0 auto;
-}
-
-.hero-carousel-wrap .carousel {
-  max-width: 100%;
-}
-
-.hero-gallery-more {
-  margin: 0.85rem 0 0;
-  font-size: 0.9rem;
-}
-
-.hero-gallery-more a {
-  color: var(--magenta);
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(140, 31, 92, 0.35);
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.hero-gallery-more a:hover {
-  color: var(--accent-muted);
-  border-bottom-color: currentColor;
-}
-
 .hero-scroll {
   position: relative;
   margin-top: auto;

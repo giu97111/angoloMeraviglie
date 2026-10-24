@@ -17,10 +17,7 @@ SRC_DIR = ROOT / "carosello"
 OUT_DIR = ROOT / "assets" / "images" / "carosello"
 MAX_W = 1200
 
-MARKERS = (
-    ("CAROUSEL_SLIDES_HERO", "hero-slide"),
-    ("CAROUSEL_SLIDES_GALLERIA", "galleria-slide"),
-)
+MARKERS = (("CAROUSEL_SLIDES_GALLERIA", "galleria-slide"),)
 
 
 def sort_key(path: Path) -> tuple[int, int | str]:
@@ -108,8 +105,7 @@ def main() -> None:
     text = index.read_text(encoding="utf-8")
 
     for marker_name, id_prefix in MARKERS:
-        prioritize = marker_name == "CAROUSEL_SLIDES_HERO"
-        slides = build_slides_html(entries, id_prefix, prioritize_first=prioritize)
+        slides = build_slides_html(entries, id_prefix, prioritize_first=True)
         text = replace_marker_block(text, marker_name, slides)
 
     text = re.sub(
@@ -120,7 +116,7 @@ def main() -> None:
 
     index.write_text(text, encoding="utf-8")
     print(f"\n{len(entries)} slide → {OUT_DIR.relative_to(ROOT)}")
-    print("index.html aggiornato (Home + Galleria).")
+    print("index.html aggiornato (Galleria).")
 
 
 if __name__ == "__main__":
