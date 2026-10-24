@@ -151,16 +151,20 @@ function initCarousels() {
 
     const dots = dotsHost ? dotsHost.querySelectorAll('.carousel-dot') : [];
 
-    function update() {
+    function scrollActiveDotInRow(dot) {
+      if (!dotsHost || !dot) return;
+      const left = dot.offsetLeft - (dotsHost.clientWidth - dot.offsetWidth) / 2;
+      dotsHost.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
+
+    function update(scrollDot = false) {
       track.style.transform = `translateX(-${index * 100}%)`;
       if (currentEl) currentEl.textContent = String(index + 1);
       dots.forEach((dot, i) => {
         const active = i === index;
         dot.setAttribute('aria-selected', String(active));
         dot.tabIndex = active ? 0 : -1;
-        if (active) {
-          dot.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-        }
+        if (active && scrollDot) scrollActiveDotInRow(dot);
       });
       slides.forEach((slide, i) => {
         slide.setAttribute('aria-hidden', String(i !== index));
@@ -169,7 +173,7 @@ function initCarousels() {
 
     function goTo(i) {
       index = (i + total) % total;
-      update();
+      update(true);
     }
 
     prevBtn?.addEventListener('click', () => goTo(index - 1));
@@ -209,6 +213,6 @@ function initCarousels() {
       else goTo(index - 1);
     });
 
-    update();
+    update(false);
   });
 }
